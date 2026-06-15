@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'result_screen.dart';
-
+import 'package:get/get.dart';
+import 'AppRoutes.dart';
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key});
 
@@ -141,35 +141,22 @@ class _QuizScreenState extends State<QuizScreen> {
       showResultScreen();
     }
   }
-
-  void restartQuiz() {
+  void resetQuiz() {
     setState(() {
       currentQuestionIndex = 0;
       score = 0;
       isAnswered = false;
       selectedAnswerIndex = null;
     });
-
-    Navigator.pop(context);
   }
-
   void showResultScreen() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => ResultScreen(
-          score: score,
-          totalQuestions: questions.length,
-        ),
-      ),
-    ).then((_) {
-      setState(() {
-        currentQuestionIndex = 0;
-        score = 0;
-        isAnswered = false;
-        selectedAnswerIndex = null;
-      });
-    });
+    Get.toNamed(
+      AppRoutes.RESULTSCREEN,
+      arguments: {
+        "score": score,
+        "totalQuestions": questions.length,
+      },
+    );
   }
 
   Color getOptionColor(int index) {

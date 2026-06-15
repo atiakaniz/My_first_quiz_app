@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'QuizScreen.dart';
+import 'package:get/get.dart';
+import 'AppRoutes.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,14 +11,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'English Grammar Quiz',
       theme: ThemeData(
         primarySwatch: Colors.deepPurple,
         scaffoldBackgroundColor: const Color(0xffF6F4FF),
       ),
-      home: const QuizScreen(),
+
+      getPages: AppRoutes.routes,
+      initialRoute: AppRoutes.QUIZSCREEN,
     );
   }
 }

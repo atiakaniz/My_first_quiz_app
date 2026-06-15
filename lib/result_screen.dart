@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'AppRoutes.dart';
 
 class ResultScreen extends StatelessWidget {
-  final int score;
-  final int totalQuestions;
-
-  const ResultScreen({
-    super.key,
-    required this.score,
-    required this.totalQuestions,
-  });
+  const ResultScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+
+    final arguments = Get.arguments;
+
+    int score = arguments["score"];
+    int totalQuestions = arguments["totalQuestions"];
+
     double percentage = (score / totalQuestions) * 100;
 
     String message;
@@ -99,7 +100,11 @@ class ResultScreen extends StatelessWidget {
                 height: 55,
                 child: ElevatedButton(
                   onPressed: () {
-                    Navigator.pop(context);
+
+                    Get.offAllNamed(
+                      AppRoutes.QUIZSCREEN,
+                    );
+
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.deepPurple,
