@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'AppRoutes.dart';
+import 'package:firebase_core/firebase_core.dart';
 
-void main() {
+import 'AppRoutes.dart';
+import 'firebase_options.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   runApp(const MyApp());
 }
 
@@ -13,14 +21,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'English Grammar Quiz',
-      theme: ThemeData(
-        primarySwatch: Colors.deepPurple,
-        scaffoldBackgroundColor: const Color(0xffF6F4FF),
-      ),
-
+      initialRoute: AppRoutes.LOGIN,
       getPages: AppRoutes.routes,
-      initialRoute: AppRoutes.QUIZSCREEN,
     );
   }
 }

@@ -1,23 +1,31 @@
 import 'package:get/get.dart';
 import 'QuizScreen.dart';
 import 'result_screen.dart';
+import 'login_screen.dart';
+import 'leaderboard_screen.dart';
 
 class AppRoutes {
-  static const String QUIZSCREEN = "/quizscreen";
-  static const String RESULTSCREEN = "/resultscreen";
+  static const LOGIN = "/login";
+  static const QUIZ = "/quiz";
+  static const RESULT = "/result";
+  static const String LEADERBOARD = "/leaderboard";
 
   static List<GetPage> routes = [
     GetPage(
-      name: QUIZSCREEN,
-      page: () => const QuizScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: const Duration(milliseconds: 100),
+      name: LOGIN,
+      page: () => const LoginScreen(),
     ),
     GetPage(
-      name: RESULTSCREEN,
+      name: QUIZ,
+      page: () => const QuizScreen(),
+    ),
+    GetPage(
+      name: RESULT,
       page: () => const ResultScreen(),
-      transition: Transition.cupertino,
-      transitionDuration: const Duration(milliseconds: 100),
+    ),
+    GetPage(
+      name: LEADERBOARD,
+      page: () => const LeaderboardScreen(),
     ),
   ];
 }

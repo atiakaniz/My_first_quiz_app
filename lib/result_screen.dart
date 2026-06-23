@@ -1,122 +1,117 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:share_plus/share_plus.dart';
+
 import 'AppRoutes.dart';
 
 class ResultScreen extends StatelessWidget {
   const ResultScreen({super.key});
 
+  // ---------------- LOGOUT ----------------
+  Future<void> logout() async {
+    await FirebaseAuth.instance.signOut();
+    Get.offAllNamed(AppRoutes.LOGIN);
+  }
+
+  // ---------------- SAVE SCORE ----------------
+  Future<void> saveScore(int score, int total) async {
+    final user = FirebaseAuth.instance.currentUser;
+
+    await FirebaseFirestore.instance.collection("scores").add({
+      "uid": user?.uid,
+      "email": user?.email,
+      "score": score,
+      "total": total,
+      "time": DateTime.now(),
+    });
+  }
+
+  // ---------------- SHARE SCORE (NEW API) ----------------
+  void shareScore(int score, int total) {
+    SharePlus.instance.share(
+      ShareParams(
+        text:
+        "🎉 Quiz Result!\n\n"
+            "⭐ Score: $score / $total\n"
+            "🔥 Can you beat my score?",
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final args = Get.arguments;
 
-    final arguments = Get.arguments;
-
-    int score = arguments["score"];
-    int totalQuestions = arguments["totalQuestions"];
-
-    double percentage = (score / totalQuestions) * 100;
-
-    String message;
-    IconData icon;
-
-    if (percentage >= 80) {
-      message = "Excellent!";
-      icon = Icons.emoji_events;
-    } else if (percentage >= 60) {
-      message = "Good Job!";
-      icon = Icons.thumb_up;
-    } else {
-      message = "Keep Practicing!";
-      icon = Icons.menu_book;
-    }
+    final int score = args["score"];
+    final int total = args["totalQuestions"];
 
     return Scaffold(
       backgroundColor: const Color(0xffF6F4FF),
 
+      // ---------------- APP BAR ----------------
       appBar: AppBar(
         title: const Text("Quiz Result"),
         centerTitle: true,
-        automaticallyImplyLeading: false,
+
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: logout,
+          ),
+        ],
       ),
 
+      // ---------------- BODY ----------------
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
 
-              Icon(
-                icon,
-                size: 100,
-                color: Colors.deepPurple,
-              ),
-
-              const SizedBox(height: 20),
-
+              // SCORE DISPLAY
               Text(
-                message,
+                "Score: $score / $total",
                 style: const TextStyle(
-                  fontSize: 32,
+                  fontSize: 28,
                   fontWeight: FontWeight.bold,
                 ),
               ),
 
               const SizedBox(height: 30),
 
-              Text(
-                "Your Score",
-                style: TextStyle(
-                  fontSize: 20,
-                  color: Colors.grey.shade700,
-                ),
-              ),
-
-              const SizedBox(height: 10),
-
-              Text(
-                "$score / $totalQuestions",
-                style: const TextStyle(
-                  fontSize: 48,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.deepPurple,
-                ),
+              // SAVE SCORE BUTTON
+              ElevatedButton(
+                onPressed: () async {
+                  await saveScore(score, total);
+                  Get.snackbar("Success", "Score saved to Firebase!");
+                },
+                child: const Text("Save Score"),
               ),
 
               const SizedBox(height: 15),
 
-              Text(
-                "${percentage.toStringAsFixed(0)}%",
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w600,
-                ),
+              // SHARE SCORE BUTTON
+              ElevatedButton.icon(
+                onPressed: () {
+                  shareScore(score, total);
+                },
+                icon: const Icon(Icons.share),
+                label: const Text("Share Score"),
               ),
 
-              const SizedBox(height: 40),
+              const SizedBox(height: 15),
 
-              SizedBox(
-                width: double.infinity,
-                height: 55,
-                child: ElevatedButton(
-                  onPressed: () {
-
-                    Get.offAllNamed(
-                      AppRoutes.QUIZSCREEN,
-                    );
-
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.deepPurple,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                  ),
-                  child: const Text(
-                    "Play Again",
-                    style: TextStyle(fontSize: 18),
-                  ),
+              // LOGOUT BUTTON
+              ElevatedButton.icon(
+                onPressed: logout,
+                icon: const Icon(Icons.logout),
+                label: const Text("Logout"),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red,
+                  foregroundColor: Colors.white,
                 ),
               ),
             ],

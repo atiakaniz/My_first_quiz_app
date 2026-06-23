@@ -151,7 +151,7 @@ class _QuizScreenState extends State<QuizScreen> {
   }
   void showResultScreen() {
     Get.toNamed(
-      AppRoutes.RESULTSCREEN,
+      AppRoutes.RESULT,
       arguments: {
         "score": score,
         "totalQuestions": questions.length,
