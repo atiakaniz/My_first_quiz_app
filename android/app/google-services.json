@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "233983787457",
+    "project_id": "flutter-ai-playground-6db8d",
+    "storage_bucket": "flutter-ai-playground-6db8d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:233983787457:android:6ed04df84ddd006f722f40",
+        "android_client_info": {
+          "package_name": "com.example.my_first_quiz_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA37_nnXF3Y59fTkOq3t94uF8T7MyaOJfY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:233983787457:android:268f4cb76f703726722f40",
+        "android_client_info": {
+          "package_name": "com.example.nutri_plate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA37_nnXF3Y59fTkOq3t94uF8T7MyaOJfY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
